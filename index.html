@@ -116,9 +116,7 @@
       border-color: #cbd5e1;
     }
 
-    html.light #weather-section,
-    html.light #traffic-news-section,
-    html.light #traffic-map-section {
+    html.light #weather-section {
       background: #ffffff;
       border-color: #cbd5e1;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
@@ -127,9 +125,7 @@
       background-color: #f8fafc;
       border-color: #e2e8f0;
     }
-    html.light #weather-section h2,
-    html.light #traffic-news-section h2,
-    html.light #traffic-map-section h2 { color: #0f172a; }
+    html.light #weather-section h2 { color: #0f172a; }
     html.light #weather-update-time { color: #475569; }
     html.light #weather-content .rounded-xl {
       background-color: #f8fafc;
@@ -149,43 +145,48 @@
       color: #92400e;
     }
 
-    html.light #traffic-news-section > button {
-      background-color: #fffbeb;
-      border-color: #fde68a;
+    html.light #traffic-condition-section {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    html.light #traffic-news-section > button p { color: #78350f; }
-    html.light #traffic-status-badge {
-      background-color: #fef3c7;
-      color: #92400e;
-      border-color: #fcd34d;
-    }
-    html.light #traffic-map-section > button {
+    html.light #traffic-condition-section > button {
       background-color: #f0f9ff;
       border-color: #bae6fd;
     }
-    html.light #traffic-map-section > button p { color: #0369a1; }
-    html.light #trunk-map-wrapper {
+    html.light #traffic-condition-section > button h2 { color: #0f172a; }
+    html.light #traffic-condition-section > button p { color: #0369a1; }
+    html.light #traffic-status-badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      border-color: #7dd3fc;
+    }
+    html.light #traffic-map-wrapper {
       background-color: #f8fafc;
       border-color: #cbd5e1;
     }
-    html.light #traffic-news-body .border-slate-800 { border-color: #e2e8f0; }
-    html.light #traffic-news-content .rounded-xl {
-      background-color: #f8fafc;
+    html.light #traffic-road-tooltip {
+      background-color: #ffffff;
       border-color: #cbd5e1;
       color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
     }
-    html.light #traffic-news-content .text-slate-200,
-    html.light #traffic-news-content .text-slate-300 { color: #0f172a; }
-    html.light #traffic-news-content .text-amber-300,
-    html.light #traffic-news-content .text-amber-400 { color: #b45309; }
-    html.light #traffic-news-content .text-emerald-300 { color: #047857; }
-    html.light #traffic-news-body a.group {
+    html.light #traffic-region-tabs .region-tab-btn:not(.active) {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+    html.light #traffic-fallback-banner {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    html.light #traffic-fallback-banner strong { color: #b45309; }
+    html.light .road-status-card {
       background-color: #f8fafc;
       border-color: #cbd5e1;
     }
-    html.light #traffic-news-body a.group:hover { background-color: #f1f5f9; }
-    html.light #traffic-news-body a.group .text-white { color: #0f172a; }
-    html.light #traffic-news-body a.group .text-slate-400 { color: #475569; }
+    html.light .road-status-card .road-name { color: #0f172a; }
 
     html.light .transport-section {
       background-color: #ffffff;
@@ -361,72 +362,9 @@
       </div>
     </section>
 
-    <!-- 2. 天氣下方：實時交通道路消息／狀況 -->
-    <section id="traffic-news-section" class="rounded-2xl bg-surface-900 border border-slate-700/60 shadow-xl overflow-hidden">
-      <button type="button" onclick="toggleTrafficNews()" class="w-full px-4 sm:px-5 py-3 border-b border-slate-700/50 flex items-center justify-between gap-2 bg-amber-500/10 hover:bg-amber-500/15 transition text-left cursor-pointer">
-        <div class="flex items-center gap-2.5">
-          <span class="p-1.5 rounded-lg bg-amber-500/20 text-amber-400">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-          </span>
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-amber-200 tracking-wide">實時交通道路消息／周邊路況</h2>
-            <p class="text-[11px] text-amber-300/80">元朗公路・青山公路－屏山段・朗天路・博愛交匯處</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="traffic-status-badge" class="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">檢查中</span>
-          <svg id="traffic-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-      </button>
-
-      <div id="traffic-news-body" class="p-4 sm:p-5 space-y-4">
-        <div id="traffic-news-content" class="text-sm text-slate-300">
-          <div class="flex items-center gap-2 text-slate-400 text-xs">
-            <svg class="w-4 h-4 animate-spin text-amber-400" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-            </svg>
-            正在嘗試連線運輸署特別交通消息...
-          </div>
-        </div>
-
-        <!-- 周邊主要路段快捷狀態與官方連結 -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800">
-          <a href="https://www.td.gov.hk/tc/traffic_notices/index.html" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
-            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">元朗公路</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
-              <span>官方交通通告</span><span>↗</span>
-            </div>
-          </a>
-          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
-            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">青山公路屏山段</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
-              <span>香港出行易地圖</span><span>↗</span>
-            </div>
-          </a>
-          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
-            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">朗天路</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
-              <span>查看即時車流</span><span>↗</span>
-            </div>
-          </a>
-          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
-            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">博愛交匯處</div>
-            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
-              <span>查看即時鏡頭</span><span>↗</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2.5 香港主要幹線簡易圖（元朗・朗天苑周邊及連接幹道） -->
-    <section id="traffic-map-section" class="rounded-2xl bg-surface-900 border border-slate-700/60 shadow-xl overflow-hidden">
-      <button type="button" onclick="toggleTrafficMap()" class="w-full px-4 sm:px-5 py-3 border-b border-slate-700/50 flex items-center justify-between gap-2 bg-sky-500/10 hover:bg-sky-500/15 transition text-left cursor-pointer">
+    <!-- 1.5 天氣下方：實時路況資訊 & 香港行車路況圖 (運輸署 hk-td-sm_4) -->
+    <section id="traffic-condition-section" class="rounded-2xl bg-surface-900 border border-slate-700/60 shadow-xl overflow-hidden">
+      <button type="button" onclick="toggleTrafficCondition()" class="w-full px-4 sm:px-5 py-3 border-b border-slate-700/50 flex items-center justify-between gap-2 bg-sky-500/10 hover:bg-sky-500/15 transition text-left cursor-pointer">
         <div class="flex items-center gap-2.5">
           <span class="p-1.5 rounded-lg bg-sky-500/20 text-sky-400">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -434,91 +372,99 @@
             </svg>
           </span>
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-sky-200 tracking-wide">香港主要幹線簡易圖</h2>
-            <p class="text-[11px] text-sky-300/80">元朗公路・屯門公路・大欖隧道・中九龍繞道・朗天路・青山公路（屏山段）</p>
+            <h2 class="text-sm sm:text-base font-bold text-sky-200 tracking-wide">實時路況資訊・香港行車路況圖</h2>
+            <p class="text-[11px] text-sky-300/80">運輸署策略性幹道預計行車時間（元朗公路・屯門公路・大欖隧道・中九龍繞道・海底隧道）</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <span class="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-700">狀態示意</span>
-          <svg id="traffic-map-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="traffic-status-badge" class="hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-800 text-sky-300 border border-slate-700">載入中...</span>
+          <svg id="traffic-condition-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </div>
       </button>
 
-      <div id="traffic-map-body" class="p-4 sm:p-5 space-y-4">
+      <div id="traffic-condition-body" class="p-4 sm:p-5 space-y-4">
         <!-- 地圖模式切換按鈕 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="inline-flex items-center p-1 rounded-xl bg-surface-800 border border-slate-700/80 gap-1 self-start" role="group" aria-label="主要幹線方向切換">
-            <button type="button" id="map-mode-from" onclick="setTrunkMapMode('from_lt')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm">
+          <div class="inline-flex items-center p-1 rounded-xl bg-surface-800 border border-slate-700/80 gap-1 self-start" role="group" aria-label="行車路況圖方向切換">
+            <button type="button" id="traffic-mode-from" onclick="setTrafficMapMode('from_lt')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm">
               1. 由朗天苑出發到各地
             </button>
-            <button type="button" id="map-mode-to" onclick="setTrunkMapMode('to_lt')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-surface-700">
+            <button type="button" id="traffic-mode-to" onclick="setTrafficMapMode('to_lt')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-surface-700">
               2. 由各地出發到朗天苑
             </button>
           </div>
-          <span id="trunk-map-mode-desc" class="text-[11px] font-semibold text-sky-400">目前顯示：由朗天苑出發 → 各地預計行車時間</span>
+          <span id="traffic-map-mode-desc" class="text-[11px] font-semibold text-sky-400">目前顯示：由朗天苑出發 → 各地預計行車時間</span>
         </div>
 
-        <!-- 圖例列（含阻塞時間定義） -->
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
-          <span class="inline-flex items-center gap-1.5 text-emerald-400">
-            <span class="w-5 h-1.5 rounded-full bg-emerald-500"></span>暢通（正常時間）
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-amber-400">
-            <span class="w-5 h-1.5 rounded-full bg-amber-400"></span>輕微阻塞（比順暢晚 10–15 分鐘）
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-red-400">
-            <span class="w-5 h-1.5 rounded-full bg-red-500"></span>嚴重阻塞（比順暢晚 15 分鐘以上）
-          </span>
-          <span class="inline-flex items-center gap-1.5 text-slate-400">
-            <span class="relative inline-flex items-center justify-center w-5 h-1.5 rounded-full bg-slate-500">
-              <span class="text-[11px] font-black text-red-500 leading-none">✕</span>
+        <!-- 地區篩選頁籤 + 圖例 -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0" id="traffic-region-tabs" role="tablist" aria-label="路況地區篩選">
+            <button type="button" data-region="all" onclick="setTrafficRegion('all')" class="region-tab-btn active shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-sky-600 text-white shadow-sm cursor-pointer">全部</button>
+            <button type="button" data-region="ntw" onclick="setTrafficRegion('ntw')" class="region-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-surface-800 text-slate-300 hover:bg-surface-700 border border-slate-700/70 cursor-pointer">新界西・元朗</button>
+            <button type="button" data-region="kl" onclick="setTrafficRegion('kl')" class="region-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-surface-800 text-slate-300 hover:bg-surface-700 border border-slate-700/70 cursor-pointer">九龍</button>
+            <button type="button" data-region="hk" onclick="setTrafficRegion('hk')" class="region-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition bg-surface-800 text-slate-300 hover:bg-surface-700 border border-slate-700/70 cursor-pointer">港島</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold">
+            <span class="inline-flex items-center gap-1.5 text-emerald-400">
+              <span class="w-4 h-1.5 rounded-full bg-emerald-500"></span>暢通（正常時間）
             </span>
-            封路
-          </span>
+            <span class="inline-flex items-center gap-1.5 text-amber-400">
+              <span class="w-4 h-1.5 rounded-full bg-amber-400"></span>緩慢（+5–10 分鐘）
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-red-400">
+              <span class="w-4 h-1.5 rounded-full bg-red-500"></span>擠塞（+15 分鐘以上）
+            </span>
+            <span id="traffic-update-time" class="text-[11px] font-mono text-slate-400 ml-auto lg:ml-1">更新：--:--</span>
+          </div>
         </div>
 
-        <!-- 主要幹線簡易 SVG 圖 -->
-        <div id="trunk-map-wrapper" class="rounded-xl border border-slate-700/70 bg-surface-950/90 p-3 sm:p-4 overflow-x-auto">
-          <svg id="trunk-road-svg" viewBox="0 0 980 520" class="w-full min-w-[720px] h-auto select-none" role="img" aria-label="香港主要幹線簡易圖">
+        <!-- CORS / API 狀態提示橫額（自動顯示備援或即時連線狀態） -->
+        <div id="traffic-fallback-banner" class="hidden rounded-xl bg-slate-800/70 border border-slate-700/80 p-3 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <strong class="text-amber-300">ℹ️ 提示：</strong>
+            <span id="traffic-fallback-text">由於瀏覽器跨來源（CORS）安全限制，暫無法直接讀取運輸署實時 XML 數據；下圖目前顯示示範／預設行車狀況，請點擊右側按鈕查看官方即時地圖。</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold transition whitespace-nowrap">香港出行易即時地圖 ↗</a>
+            <a href="https://www.td.gov.hk/tc/special_traffic_news/index.html" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition whitespace-nowrap">運輸署特別交通消息 ↗</a>
+          </div>
+        </div>
+
+        <!-- 互動式香港行車路況圖 (SVG) -->
+        <div id="traffic-map-wrapper" class="relative rounded-xl border border-slate-700/70 bg-surface-950/90 p-3 sm:p-4 overflow-x-auto">
+          <svg id="hk-traffic-svg" viewBox="0 0 1020 530" class="w-full min-w-[760px] h-auto select-none" role="img" aria-label="香港主要幹線行車路況圖">
             <defs>
-              <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <pattern id="hkMapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                 <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
               </pattern>
-              <marker id="dirArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(255,255,255,0.85)" />
+              <marker id="trafficDirArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(255,255,255,0.9)" />
               </marker>
             </defs>
-            <rect width="980" height="520" rx="12" fill="url(#mapGrid)" />
-            <g id="trunk-road-segments" stroke-linecap="round" stroke-linejoin="round"></g>
-            <g id="trunk-road-nodes" font-family="'Source Han Sans TC', 'Noto Sans TC', 'Inter', sans-serif"></g>
+            <rect width="1020" height="530" rx="12" fill="url(#hkMapGrid)" />
+            <g id="hk-traffic-segments" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="hk-traffic-nodes" font-family="'Source Han Sans TC', 'Noto Sans TC', 'Inter', sans-serif"></g>
           </svg>
         </div>
 
-        <!-- 路段狀態列表（預設隱藏，可展開查看） -->
-        <div class="pt-1">
-          <button type="button" id="trunk-legend-toggle-btn" onclick="toggleTrunkLegendList()" class="w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/80 text-xs font-bold text-slate-200 transition cursor-pointer">
-            <span id="trunk-legend-toggle-text">展開各幹道狀態明細（14 段）</span>
-            <svg id="trunk-legend-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-          <div id="trunk-road-legend-list" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs mt-3"></div>
-        </div>
-
-        <!-- 快捷官方路況地圖連結 -->
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
-          <span>註：受瀏覽器跨來源（CORS）限制，簡易圖預設以「暢通」顯示；如運輸署特別交通消息有提及相關路段，將自動反映阻塞／封路狀態。</span>
-          <div class="flex flex-wrap items-center gap-2">
-            <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold transition">
-              香港出行易即時地圖 ↗
-            </a>
-            <a href="https://www.google.com/maps/@22.4445,114.0135,14z/data=!5m1!1e1" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-surface-800 hover:bg-surface-700 border border-slate-700 text-slate-200 font-semibold transition">
-              Google 實時路況 ↗
-            </a>
+        <!-- 懸停／點選幹道詳情提示欄 -->
+        <div id="traffic-road-tooltip" class="rounded-xl bg-surface-800/90 border border-slate-700/70 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="tooltip-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
+            <span id="tooltip-road-name" class="font-bold text-slate-100">懸停或點選上方幹道路段以檢視預計行車時間及狀況</span>
+          </div>
+          <div class="flex items-center gap-3 font-mono text-[11px] shrink-0">
+            <span id="tooltip-speed" class="text-sky-400 font-bold">預計行車時間：-- 分鐘</span>
+            <span id="tooltip-status" class="px-2 py-0.5 rounded-full bg-slate-900/70 text-slate-300 border border-slate-700">狀態：--</span>
+            <span id="tooltip-time" class="text-slate-400 hidden sm:inline">更新：--:--</span>
           </div>
         </div>
+
+        <!-- 策略性幹道預計行車時間列表卡片 -->
+        <div id="traffic-roads-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 text-xs"></div>
       </div>
     </section>
 
@@ -555,7 +501,7 @@
       </div>
     </section>
 
-    <!-- 3. 道路消息下方：朗天苑周邊實時交通資訊（嚴格順序：九巴 -> 城巴 -> 新大嶼山巴士 -> 港鐵巴士 -> 輕鐵） -->
+    <!-- 2. 天氣下方：朗天苑周邊實時交通資訊（嚴格順序：九巴 -> 城巴 -> 新大嶼山巴士 -> 港鐵巴士 -> 輕鐵） -->
     <div id="transport-container" class="space-y-6">
 
       <!-- 3.1 九巴 (KMB) -->
@@ -826,8 +772,8 @@
         }
       }
 
-      if (typeof TRUNK_SEGMENTS !== 'undefined' && typeof renderTrunkRoadMap === 'function') {
-        renderTrunkRoadMap();
+      if (typeof renderHKTrafficMap === 'function') {
+        renderHKTrafficMap();
       }
 
       try {
@@ -914,148 +860,6 @@
       return false;
     }
 
-    // 香港主要幹線簡易圖定義
-    let trunkMapMode = 'from_lt';
-
-    const TRUNK_STATUS_META = {
-      smooth: { label: '暢通', delayText: '', color: '#10b981', pillClass: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' },
-      minor: { label: '輕微阻塞', delayText: '+10-15分', color: '#facc15', pillClass: 'bg-amber-500/15 border-amber-500/40 text-amber-300' },
-      severe: { label: '嚴重阻塞', delayText: '+15分以上', color: '#ef4444', pillClass: 'bg-red-500/15 border-red-500/40 text-red-300' },
-      closed: { label: '封路', delayText: '暫停', color: '#64748b', pillClass: 'bg-slate-600/25 border-slate-500/50 text-slate-300' }
-    };
-
-    const TRUNK_SEGMENTS = [
-      { id: 'yl_hwy_tsw', nameFrom: '元朗公路（往天水圍／藍地）', nameTo: '元朗公路（由天水圍／藍地）', baseMinsFrom: 10, baseMinsTo: 10, x1: 265, y1: 120, x2: 85, y2: 120, status: 'smooth', lx: 175, ly: 82 },
-      { id: 'ping_shan', nameFrom: '青山公路－屏山段（往元朗）', nameTo: '青山公路－屏山段（由元朗）', baseMinsFrom: 6, baseMinsTo: 6, x1: 265, y1: 120, x2: 440, y2: 120, status: 'smooth', lx: 352, ly: 82 },
-      { id: 'long_tin', nameFrom: '朗天路（往元朗市中心）', nameTo: '朗天路（返朗天苑）', baseMinsFrom: 5, baseMinsTo: 5, x1: 265, y1: 120, x2: 340, y2: 265, status: 'smooth', lx: 222, ly: 204 },
-      { id: 'castle_peak_yl', nameFrom: '青山公路－元朗段（往博愛）', nameTo: '青山公路－元朗段（由博愛）', baseMinsFrom: 8, baseMinsTo: 8, x1: 340, y1: 265, x2: 500, y2: 265, status: 'smooth', lx: 420, ly: 300 },
-      { id: 'pok_oi', nameFrom: '博愛交匯處／新田公路', nameTo: '新田公路／博愛交匯處', baseMinsFrom: 10, baseMinsTo: 10, x1: 440, y1: 120, x2: 635, y2: 120, status: 'smooth', lx: 538, ly: 82 },
-      { id: 'san_tin_north', nameFrom: '新田公路（往上水／粉嶺）', nameTo: '新田公路（由上水／粉嶺）', baseMinsFrom: 14, baseMinsTo: 14, x1: 635, y1: 120, x2: 850, y2: 65, status: 'smooth', lx: 745, ly: 58 },
-      { id: 'tai_lam', nameFrom: '3號幹線・大欖隧道（往荃灣）', nameTo: '3號幹線・大欖隧道（返博愛）', baseMinsFrom: 14, baseMinsTo: 15, x1: 500, y1: 265, x2: 430, y2: 385, status: 'smooth', lx: 382, ly: 342 },
-      { id: 'tm_road', nameFrom: '屯門公路（往屯門）', nameTo: '屯門公路（由屯門）', baseMinsFrom: 16, baseMinsTo: 16, x1: 85, y1: 120, x2: 180, y2: 395, status: 'smooth', lx: 84, ly: 266 },
-      { id: 'tw_road', nameFrom: '5號幹線・荃灣路（往荃灣）', nameTo: '5號幹線・荃灣路（返屯門）', baseMinsFrom: 11, baseMinsTo: 11, x1: 180, y1: 395, x2: 430, y2: 385, status: 'smooth', lx: 300, ly: 422 },
-      { id: 'tsing_kwai', nameFrom: '3號幹線・青葵公路（往西九龍）', nameTo: '3號幹線・青葵公路（返荃灣）', baseMinsFrom: 9, baseMinsTo: 10, x1: 430, y1: 385, x2: 645, y2: 385, status: 'smooth', lx: 538, ly: 422 },
-      { id: 'lung_cheung', nameFrom: '5號幹線・呈祥道／龍翔道', nameTo: '5號幹線・龍翔道／呈祥道', baseMinsFrom: 12, baseMinsTo: 13, x1: 430, y1: 385, x2: 790, y2: 205, status: 'smooth', lx: 640, ly: 256 },
-      { id: 'ck_bypass', nameFrom: '中九龍繞道（往啟德／東九龍）', nameTo: '中九龍繞道（由東九龍返西九）', baseMinsFrom: 7, baseMinsTo: 7, x1: 645, y1: 385, x2: 830, y2: 340, status: 'smooth', lx: 752, ly: 390 },
-      { id: 'kwun_tong_rd', nameFrom: '觀塘道（往觀塘／將軍澳）', nameTo: '觀塘道（由觀塘／將軍澳）', baseMinsFrom: 10, baseMinsTo: 10, x1: 790, y1: 205, x2: 910, y2: 270, status: 'smooth', lx: 868, ly: 196 },
-      { id: 'west_harbour', nameFrom: '3號幹線・西隧／紅隧（往港島）', nameTo: '3號幹線・西隧／紅隧（由港島）', baseMinsFrom: 12, baseMinsTo: 13, x1: 645, y1: 385, x2: 835, y2: 465, status: 'smooth', lx: 722, ly: 464 }
-    ];
-
-    const TRUNK_NODES = [
-      { name: '天水圍／藍地', x: 85, y: 120, dy: -20 },
-      { name: '屏山／朗天苑', x: 265, y: 120, dy: 28, isHome: true },
-      { name: '朗天路', x: 340, y: 265, dy: -18 },
-      { name: '元朗市中心', x: 440, y: 120, dy: 28 },
-      { name: '博愛交匯處', x: 500, y: 265, dy: -18 },
-      { name: '新田／凹頭', x: 635, y: 120, dy: 28 },
-      { name: '上水／粉嶺', x: 850, y: 65, dy: -16 },
-      { name: '屯門', x: 180, y: 395, dy: 26 },
-      { name: '荃灣', x: 430, y: 385, dy: 28 },
-      { name: '西九龍', x: 645, y: 385, dy: 28 },
-      { name: '東九龍（黃大仙／彩虹）', x: 790, y: 205, dy: -18 },
-      { name: '啟德／九龍灣', x: 830, y: 340, dy: 24 },
-      { name: '觀塘／將軍澳', x: 910, y: 270, dy: 26 },
-      { name: '港島', x: 835, y: 465, dy: 26 }
-    ];
-
-    function setTrunkMapMode(mode) {
-      trunkMapMode = mode === 'to_lt' ? 'to_lt' : 'from_lt';
-      const fromBtn = document.getElementById('map-mode-from');
-      const toBtn = document.getElementById('map-mode-to');
-      const descEl = document.getElementById('trunk-map-mode-desc');
-
-      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm';
-      const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-surface-700';
-
-      if (fromBtn && toBtn) {
-        fromBtn.className = trunkMapMode === 'from_lt' ? activeCls : inactiveCls;
-        toBtn.className = trunkMapMode === 'to_lt' ? activeCls : inactiveCls;
-      }
-      if (descEl) {
-        descEl.textContent = trunkMapMode === 'from_lt'
-          ? '目前顯示：由朗天苑出發 → 各地預計行車時間'
-          : '目前顯示：由各地出發 → 朗天苑預計行車時間';
-      }
-      renderTrunkRoadMap();
-    }
-
-    function getSegmentLabel(seg) {
-      return trunkMapMode === 'to_lt' ? seg.nameTo : seg.nameFrom;
-    }
-
-    function getSegmentTravelTimeText(seg) {
-      const baseMins = trunkMapMode === 'to_lt' ? seg.baseMinsTo : seg.baseMinsFrom;
-      if (seg.status === 'closed') return '暫停';
-      if (seg.status === 'minor') return `約 ${baseMins + 10}-${baseMins + 15} 分`;
-      if (seg.status === 'severe') return `>${baseMins + 15} 分`;
-      return `約 ${baseMins} 分`;
-    }
-
-    function renderTrunkRoadMap() {
-      const segGroup = document.getElementById('trunk-road-segments');
-      const nodeGroup = document.getElementById('trunk-road-nodes');
-      const listEl = document.getElementById('trunk-road-legend-list');
-      if (!segGroup || !nodeGroup) return;
-
-      const isLight = document.documentElement.classList.contains('light');
-      const labelColor = isLight ? '#0f172a' : '#e2e8f0';
-      const timeColor = isLight ? '#0369a1' : '#38bdf8';
-      const haloColor = isLight ? '#f8fafc' : '#070b14';
-      const nodeFill = isLight ? '#ffffff' : '#0f172a';
-      const nodeStroke = isLight ? '#334155' : '#94a3b8';
-
-      segGroup.innerHTML = TRUNK_SEGMENTS.map(seg => {
-        const meta = TRUNK_STATUS_META[seg.status] || TRUNK_STATUS_META.smooth;
-        const segLabel = getSegmentLabel(seg);
-        const timeText = getSegmentTravelTimeText(seg);
-        const sx1 = trunkMapMode === 'to_lt' ? seg.x2 : seg.x1;
-        const sy1 = trunkMapMode === 'to_lt' ? seg.y2 : seg.y1;
-        const sx2 = trunkMapMode === 'to_lt' ? seg.x1 : seg.x2;
-        const sy2 = trunkMapMode === 'to_lt' ? seg.y1 : seg.y2;
-        const midX = (sx1 + sx2) / 2;
-        const midY = (sy1 + sy2) / 2;
-        const closedCross = seg.status === 'closed'
-          ? `<g transform="translate(${midX}, ${midY})">
-               <circle r="10" fill="${isLight ? '#ffffff' : '#070b14'}" stroke="#ef4444" stroke-width="2" />
-               <path d="M -4 -4 L 4 4 M 4 -4 L -4 4" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
-             </g>`
-          : '';
-        return `
-          <g>
-            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${meta.color}" stroke-width="8" opacity="0.92" ${seg.status === 'closed' ? '' : 'marker-mid="url(#dirArrow)"'} />
-            ${closedCross}
-            <text x="${seg.lx}" y="${seg.ly}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${segLabel}</text>
-            <text x="${seg.lx}" y="${seg.ly + 15}" text-anchor="middle" font-size="11" font-weight="700" font-family="'Calibri', 'Source Han Sans TC', sans-serif" fill="${seg.status === 'smooth' ? timeColor : meta.color}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${timeText}</text>
-          </g>
-        `;
-      }).join('');
-
-      nodeGroup.innerHTML = TRUNK_NODES.map(n => `
-        <g>
-          <circle cx="${n.x}" cy="${n.y}" r="${n.isHome ? 8 : 6}" fill="${n.isHome ? '#0ea5e9' : nodeFill}" stroke="${n.isHome ? '#ffffff' : nodeStroke}" stroke-width="2.5" />
-          <text x="${n.x}" y="${n.y + n.dy}" text-anchor="middle" font-size="${n.isHome ? 12 : 11}" font-weight="800" fill="${n.isHome ? '#38bdf8' : labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${n.name}</text>
-        </g>
-      `).join('');
-
-      if (listEl) {
-        listEl.innerHTML = TRUNK_SEGMENTS.map(seg => {
-          const meta = TRUNK_STATUS_META[seg.status] || TRUNK_STATUS_META.smooth;
-          const segLabel = getSegmentLabel(seg);
-          const timeText = getSegmentTravelTimeText(seg);
-          const badge = seg.status === 'closed' ? `<span class="text-red-500 font-black mr-0.5">✕</span>${meta.label}` : meta.label;
-          return `
-            <div class="rounded-lg border px-2.5 py-2 flex items-center justify-between gap-2 ${meta.pillClass}">
-              <div class="min-w-0">
-                <div class="font-semibold truncate" title="${segLabel}">${segLabel}</div>
-                <div class="text-[10px] opacity-85 font-mono">${timeText}</div>
-              </div>
-              <span class="text-[10px] font-bold shrink-0">${badge}</span>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
     function formatHHMM(dateInput) {
       const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
       if (isNaN(d.getTime())) return '--:--';
@@ -1111,34 +915,6 @@
       return { cleanName: str, code: '' };
     }
 
-    function toggleTrafficNews() {
-      const body = document.getElementById('traffic-news-body');
-      const chevron = document.getElementById('traffic-chevron');
-      if (body) body.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180');
-    }
-
-    function toggleTrafficMap() {
-      const body = document.getElementById('traffic-map-body');
-      const chevron = document.getElementById('traffic-map-chevron');
-      if (body) body.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180');
-    }
-
-    function toggleTrunkLegendList() {
-      const list = document.getElementById('trunk-road-legend-list');
-      const chevron = document.getElementById('trunk-legend-chevron');
-      const textEl = document.getElementById('trunk-legend-toggle-text');
-      if (!list) return;
-      const isHidden = list.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180', !isHidden);
-      if (textEl) {
-        textEl.textContent = isHidden
-          ? `展開各幹道狀態明細（${TRUNK_SEGMENTS.length} 段）`
-          : `隱藏各幹道狀態明細`;
-      }
-    }
-
     function openCoffeeModal() {
       const modal = document.getElementById('coffeeModal');
       if (!modal) return;
@@ -1188,6 +964,26 @@
       });
     }
 
+    function toggleOperatorSection(operator) {
+      const content = document.getElementById(`${operator}-content`);
+      const chevron = document.getElementById(`${operator}-chevron`);
+      if (content) content.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    }
+
+    function toggleDirectionSection(dirFullKey) {
+      const body = document.querySelector(`[data-dir-body="${cssEscape(dirFullKey)}"]`);
+      const chevron = document.querySelector(`[data-dir-chevron="${cssEscape(dirFullKey)}"]`);
+      if (!body) return;
+      const isHidden = body.classList.toggle('hidden');
+      if (isHidden) {
+        collapsedDirections.add(dirFullKey);
+      } else {
+        collapsedDirections.delete(dirFullKey);
+      }
+      if (chevron) chevron.classList.toggle('rotate-180', isHidden);
+    }
+
     function selectBusStop(containerId, stopName) {
       selectedBusStop[containerId] = stopName;
       const container = document.getElementById(containerId);
@@ -1229,6 +1025,276 @@
           }
         });
       });
+    }
+
+    /**
+     * 1.5 實時路況資訊 & 香港行車路況圖 (運輸署 hk-td-sm_4)
+     */
+    const TD_SPEED_XML_URL = 'https://resource.data.one.gov.hk/td/traffic-detectors/rawSpeedVol-all.xml';
+    let currentTrafficRegion = 'all';
+    let trafficMapMode = 'from_lt'; // 'from_lt' = 由朗天苑出發到各地 | 'to_lt' = 由各地出發到朗天苑
+    let selectedRoadId = 'yl_hwy';
+    let lastTrafficUpdateText = '--:--';
+
+    const HK_TRAFFIC_STATUS_META = {
+      smooth: { label: '暢通', delayText: '正常時間', color: '#10b981', pill: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300' },
+      slow: { label: '緩慢', delayText: '+5–10分', color: '#facc15', pill: 'bg-amber-500/15 border-amber-500/40 text-amber-300' },
+      jam: { label: '擠塞', delayText: '+15分以上', color: '#ef4444', pill: 'bg-red-500/15 border-red-500/40 text-red-300' }
+    };
+
+    const HK_TRAFFIC_ROADS = [
+      { id: 'yl_hwy', nameFrom: '元朗公路（往天水圍／藍地）', nameTo: '元朗公路（由天水圍／藍地）', region: 'ntw', baseMinsFrom: 10, baseMinsTo: 10, speed: 78, status: 'smooth', x1: 270, y1: 120, x2: 85, y2: 120, lx: 178, ly: 86, detectorIds: ['AID01101', 'AID01102'] },
+      { id: 'long_tin', nameFrom: '朗天路（往元朗市）', nameTo: '朗天路（返朗天苑）', region: 'ntw', baseMinsFrom: 5, baseMinsTo: 6, speed: 56, status: 'slow', x1: 270, y1: 120, x2: 335, y2: 265, lx: 225, ly: 205, detectorIds: ['AID01201'] },
+      { id: 'castle_peak', nameFrom: '青山公路－屏山段（往元朗）', nameTo: '青山公路－屏山段（由元朗）', region: 'ntw', baseMinsFrom: 6, baseMinsTo: 6, speed: 44, status: 'slow', x1: 270, y1: 120, x2: 475, y2: 120, lx: 372, ly: 86, detectorIds: ['AID01301'] },
+      { id: 'pok_oi', nameFrom: '博愛交匯處（往大欖）', nameTo: '博愛交匯處（由大欖）', region: 'ntw', baseMinsFrom: 8, baseMinsTo: 8, speed: 48, status: 'slow', x1: 475, y1: 120, x2: 525, y2: 265, lx: 580, ly: 196, detectorIds: ['AID01401'] },
+      { id: 'san_tin', nameFrom: '新田公路（往上水／粉嶺）', nameTo: '新田公路（由上水／粉嶺）', region: 'ntw', baseMinsFrom: 14, baseMinsTo: 14, speed: 82, status: 'smooth', x1: 475, y1: 120, x2: 790, y2: 70, lx: 638, ly: 66, detectorIds: ['AID01501'] },
+      { id: 'tai_lam', nameFrom: '大欖隧道（往荃灣）', nameTo: '大欖隧道（返元朗）', region: 'ntw', baseMinsFrom: 14, baseMinsTo: 15, speed: 72, status: 'smooth', x1: 525, y1: 265, x2: 440, y2: 390, lx: 390, ly: 332, detectorIds: ['AID03101'] },
+      { id: 'tm_road', nameFrom: '屯門公路（往屯門）', nameTo: '屯門公路（由屯門）', region: 'ntw', baseMinsFrom: 16, baseMinsTo: 16, speed: 68, status: 'smooth', x1: 85, y1: 120, x2: 175, y2: 390, lx: 78, ly: 268, detectorIds: ['AID05101'] },
+      { id: 'tw_road', nameFrom: '荃灣路（往荃灣）', nameTo: '荃灣路（返屯門）', region: 'ntw', baseMinsFrom: 11, baseMinsTo: 11, speed: 64, status: 'smooth', x1: 175, y1: 390, x2: 440, y2: 390, lx: 308, ly: 430, detectorIds: ['AID05201'] },
+      { id: 'tsing_kwai', nameFrom: '青葵公路（往西九龍）', nameTo: '青葵公路（返荃灣）', region: 'kl', baseMinsFrom: 9, baseMinsTo: 10, speed: 58, status: 'slow', x1: 440, y1: 390, x2: 665, y2: 390, lx: 552, ly: 430, detectorIds: ['AID03201'] },
+      { id: 'lung_cheung', nameFrom: '龍翔道（往黃大仙／彩虹）', nameTo: '龍翔道（由彩虹返荃灣）', region: 'kl', baseMinsFrom: 12, baseMinsTo: 13, speed: 62, status: 'smooth', x1: 440, y1: 390, x2: 830, y2: 195, lx: 690, ly: 245, detectorIds: ['AID07101'] },
+      { id: 'ck_bypass', nameFrom: '中九龍繞道（往啟德／東九龍）', nameTo: '中九龍繞道（由東九龍返西九）', region: 'kl', baseMinsFrom: 7, baseMinsTo: 7, speed: 74, status: 'smooth', x1: 665, y1: 390, x2: 885, y2: 325, lx: 790, ly: 382, detectorIds: ['AID08101'] },
+      { id: 'harbour_tun', nameFrom: '海底隧道（往港島）', nameTo: '海底隧道（由港島返九龍）', region: 'hk', baseMinsFrom: 12, baseMinsTo: 13, speed: 29, status: 'jam', x1: 665, y1: 390, x2: 865, y2: 475, lx: 735, ly: 468, detectorIds: ['AID09101'] }
+    ];
+
+    const HK_TRAFFIC_NODES = [
+      { name: '天水圍／藍地', x: 85, y: 120, dy: -20 },
+      { name: '朗天苑／屏山', x: 270, y: 120, dy: 26, isHome: true },
+      { name: '元朗市中心', x: 475, y: 120, dy: 26 },
+      { name: '上水／粉嶺', x: 790, y: 70, dy: -18 },
+      { name: '朗天路', x: 335, y: 265, dy: 22 },
+      { name: '博愛交匯處', x: 525, y: 265, dy: -18 },
+      { name: '屯門', x: 175, y: 390, dy: 24 },
+      { name: '荃灣', x: 440, y: 390, dy: 24 },
+      { name: '西九龍', x: 665, y: 390, dy: 24 },
+      { name: '黃大仙／彩虹', x: 830, y: 195, dy: -18 },
+      { name: '啟德／東九龍', x: 885, y: 325, dy: -18 },
+      { name: '港島', x: 865, y: 475, dy: 24 }
+    ];
+
+    function toggleTrafficCondition() {
+      const body = document.getElementById('traffic-condition-body');
+      const chevron = document.getElementById('traffic-condition-chevron');
+      if (body) body.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180');
+    }
+
+    function setTrafficMapMode(mode) {
+      trafficMapMode = mode === 'to_lt' ? 'to_lt' : 'from_lt';
+      const fromBtn = document.getElementById('traffic-mode-from');
+      const toBtn = document.getElementById('traffic-mode-to');
+      const descEl = document.getElementById('traffic-map-mode-desc');
+
+      const activeCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm';
+      const inactiveCls = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-300 hover:text-white hover:bg-surface-700';
+
+      if (fromBtn && toBtn) {
+        fromBtn.className = trafficMapMode === 'from_lt' ? activeCls : inactiveCls;
+        toBtn.className = trafficMapMode === 'to_lt' ? activeCls : inactiveCls;
+      }
+      if (descEl) {
+        descEl.textContent = trafficMapMode === 'from_lt'
+          ? '目前顯示：由朗天苑出發 → 各地預計行車時間'
+          : '目前顯示：由各地出發 → 朗天苑預計行車時間';
+      }
+      renderHKTrafficMap();
+    }
+
+    function getRoadDisplayName(road) {
+      return trafficMapMode === 'to_lt' ? road.nameTo : road.nameFrom;
+    }
+
+    function getRoadTravelTimeText(road) {
+      if (typeof road.estMins === 'number' && !isNaN(road.estMins)) {
+        return road.status === 'jam' ? `約 ${road.estMins}+ 分` : `約 ${road.estMins} 分`;
+      }
+      const baseMins = trafficMapMode === 'to_lt' ? road.baseMinsTo : road.baseMinsFrom;
+      if (road.status === 'jam') return `約 ${baseMins + 15}+ 分`;
+      if (road.status === 'slow') return `約 ${baseMins + 7} 分`;
+      return `約 ${baseMins} 分`;
+    }
+
+    function classifySpeedStatus(speed) {
+      if (speed >= 55) return 'smooth';
+      if (speed >= 30) return 'slow';
+      return 'jam';
+    }
+
+    function estimateMinutesFromSpeed(baseMins, speed) {
+      const safeSpeed = Math.max(10, Number(speed) || 60);
+      if (safeSpeed >= 55) return baseMins;
+      if (safeSpeed >= 30) return baseMins + Math.round(((55 - safeSpeed) / 25) * 8) + 3;
+      return baseMins + 15;
+    }
+
+    function setTrafficRegion(region) {
+      currentTrafficRegion = region || 'all';
+      document.querySelectorAll('#traffic-region-tabs .region-tab-btn').forEach(btn => {
+        const isActive = btn.dataset.region === currentTrafficRegion;
+        btn.classList.toggle('active', isActive);
+        btn.classList.toggle('bg-sky-600', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('bg-surface-800', !isActive);
+        btn.classList.toggle('text-slate-300', !isActive);
+      });
+      renderHKTrafficMap();
+    }
+
+    function selectTrafficRoad(roadId) {
+      selectedRoadId = roadId;
+      const road = HK_TRAFFIC_ROADS.find(r => r.id === roadId);
+      if (!road) return;
+      const meta = HK_TRAFFIC_STATUS_META[road.status] || HK_TRAFFIC_STATUS_META.smooth;
+      const roadName = getRoadDisplayName(road);
+      const timeText = getRoadTravelTimeText(road);
+
+      const dotEl = document.getElementById('tooltip-dot');
+      const nameEl = document.getElementById('tooltip-road-name');
+      const speedEl = document.getElementById('tooltip-speed');
+      const statusEl = document.getElementById('tooltip-status');
+      const timeEl = document.getElementById('tooltip-time');
+
+      if (dotEl) dotEl.style.backgroundColor = meta.color;
+      if (nameEl) nameEl.textContent = `${roadName}（${road.region === 'ntw' ? '新界西・元朗' : road.region === 'kl' ? '九龍' : '港島'}）`;
+      if (speedEl) {
+        speedEl.textContent = `預計行車時間：${timeText}`;
+        speedEl.style.color = meta.color;
+      }
+      if (statusEl) {
+        statusEl.textContent = `狀態：${meta.label}（${meta.delayText}）`;
+        statusEl.className = `px-2 py-0.5 rounded-full border font-bold ${meta.pill}`;
+      }
+      if (timeEl) timeEl.textContent = `更新：${lastTrafficUpdateText}`;
+    }
+
+    function renderHKTrafficMap() {
+      const segGroup = document.getElementById('hk-traffic-segments');
+      const nodeGroup = document.getElementById('hk-traffic-nodes');
+      const gridEl = document.getElementById('traffic-roads-grid');
+      if (!segGroup || !nodeGroup) return;
+
+      const isLight = document.documentElement.classList.contains('light');
+      const labelColor = isLight ? '#0f172a' : '#e2e8f0';
+      const haloColor = isLight ? '#f8fafc' : '#070b14';
+      const nodeFill = isLight ? '#ffffff' : '#0f172a';
+      const nodeStroke = isLight ? '#334155' : '#94a3b8';
+
+      segGroup.innerHTML = HK_TRAFFIC_ROADS.map(road => {
+        const meta = HK_TRAFFIC_STATUS_META[road.status] || HK_TRAFFIC_STATUS_META.smooth;
+        const inRegion = currentTrafficRegion === 'all' || road.region === currentTrafficRegion;
+        const opacity = inRegion ? 0.95 : 0.22;
+        const strokeW = road.id === selectedRoadId ? 11 : 8;
+        const sx1 = trafficMapMode === 'to_lt' ? road.x2 : road.x1;
+        const sy1 = trafficMapMode === 'to_lt' ? road.y2 : road.y1;
+        const sx2 = trafficMapMode === 'to_lt' ? road.x1 : road.x2;
+        const sy2 = trafficMapMode === 'to_lt' ? road.y1 : road.y2;
+        const midX = (sx1 + sx2) / 2;
+        const midY = (sy1 + sy2) / 2;
+        const roadName = getRoadDisplayName(road);
+        const timeText = getRoadTravelTimeText(road);
+
+        return `
+          <g class="cursor-pointer transition-opacity" style="opacity:${opacity}"
+             onmouseenter="selectTrafficRoad('${road.id}')"
+             onclick="selectTrafficRoad('${road.id}')">
+            <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="transparent" stroke-width="20" />
+            <polyline points="${sx1},${sy1} ${midX},${midY} ${sx2},${sy2}" fill="none" stroke="${meta.color}" stroke-width="${strokeW}" marker-mid="url(#trafficDirArrow)" />
+            <text x="${road.lx}" y="${road.ly}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${roadName}</text>
+            <text x="${road.lx}" y="${road.ly + 14}" text-anchor="middle" font-size="10.5" font-weight="700" font-family="'Calibri', 'Source Han Sans TC', sans-serif" fill="${meta.color}" stroke="${haloColor}" stroke-width="3.5" paint-order="stroke">${timeText}</text>
+          </g>
+        `;
+      }).join('');
+
+      nodeGroup.innerHTML = HK_TRAFFIC_NODES.map(n => `
+        <g>
+          <circle cx="${n.x}" cy="${n.y}" r="${n.isHome ? 8 : 5.5}" fill="${n.isHome ? '#0ea5e9' : nodeFill}" stroke="${n.isHome ? '#ffffff' : nodeStroke}" stroke-width="2.5" />
+          <text x="${n.x}" y="${n.y + n.dy}" text-anchor="middle" font-size="${n.isHome ? 12 : 11}" font-weight="800" fill="${n.isHome ? '#38bdf8' : labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${n.name}</text>
+        </g>
+      `).join('');
+
+      if (gridEl) {
+        const filtered = HK_TRAFFIC_ROADS.filter(r => currentTrafficRegion === 'all' || r.region === currentTrafficRegion);
+        gridEl.innerHTML = filtered.map(road => {
+          const meta = HK_TRAFFIC_STATUS_META[road.status] || HK_TRAFFIC_STATUS_META.smooth;
+          const roadName = getRoadDisplayName(road);
+          const timeText = getRoadTravelTimeText(road);
+          return `
+            <button type="button" onclick="selectTrafficRoad('${road.id}')" class="road-status-card text-left rounded-xl border border-slate-700/60 bg-surface-800/80 hover:bg-surface-700/80 p-2.5 transition flex items-center justify-between gap-2 cursor-pointer">
+              <div class="min-w-0">
+                <div class="road-name font-bold text-slate-100 truncate" title="${escapeHtmlAttr(roadName)}">${roadName}</div>
+                <div class="text-[11px] font-mono opacity-85" style="color:${meta.color}">${timeText}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${meta.pill}">${meta.label}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      if (selectedRoadId) {
+        selectTrafficRoad(selectedRoadId);
+      }
+    }
+
+    async function loadTrafficConditions() {
+      const badgeEl = document.getElementById('traffic-status-badge');
+      const timeEl = document.getElementById('traffic-update-time');
+      const bannerEl = document.getElementById('traffic-fallback-banner');
+
+      lastTrafficUpdateText = formatHHMM(new Date());
+      if (timeEl) timeEl.textContent = `更新：${lastTrafficUpdateText}`;
+
+      try {
+        const res = await fetchWithTimeout(TD_SPEED_XML_URL, {}, 4500);
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+        const detectors = Array.from(xmlDoc.getElementsByTagName('detector'));
+
+        if (detectors.length === 0) {
+          throw new Error('Empty detector data');
+        }
+
+        const speedMap = {};
+        detectors.forEach(d => {
+          const id = d.getElementsByTagName('detector_id')[0]?.textContent?.trim();
+          const speedVal = parseFloat(d.getElementsByTagName('speed')[0]?.textContent || '');
+          if (id && !isNaN(speedVal) && speedVal > 0) {
+            speedMap[id] = Math.round(speedVal);
+          }
+        });
+
+        let matched = 0;
+        HK_TRAFFIC_ROADS.forEach(road => {
+          const hits = (road.detectorIds || []).map(id => speedMap[id]).filter(v => typeof v === 'number');
+          if (hits.length > 0) {
+            const avgSpeed = Math.round(hits.reduce((a, b) => a + b, 0) / hits.length);
+            const baseMins = trafficMapMode === 'to_lt' ? road.baseMinsTo : road.baseMinsFrom;
+            road.estMins = estimateMinutesFromSpeed(baseMins, avgSpeed);
+            road.status = classifySpeedStatus(avgSpeed);
+            matched++;
+          }
+        });
+
+        if (matched > 0) {
+          if (badgeEl) {
+            badgeEl.textContent = `實時連線 (${matched} 幹道)`;
+            badgeEl.className = 'hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+          }
+          if (bannerEl) bannerEl.classList.add('hidden');
+        } else {
+          throw new Error('No matching detector IDs');
+        }
+      } catch (err) {
+        // 瀏覽器受 CORS 限制或未能直接解析 XML 時，啟用備援提示與預設狀態
+        if (badgeEl) {
+          badgeEl.textContent = '示範狀態／官方直連';
+          badgeEl.className = 'hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+        }
+        if (bannerEl) bannerEl.classList.remove('hidden');
+      } finally {
+        renderHKTrafficMap();
+      }
     }
 
     /**
@@ -1329,75 +1395,6 @@
               <button onclick="loadWeather()" class="px-3.5 py-2 rounded-xl bg-red-600/80 hover:bg-red-500 text-white text-xs font-bold shrink-0 cursor-pointer">重新整理天氣</button>
             </div>
           `;
-        }
-      }
-    }
-
-    /**
-     * 2. 載入運輸署特別交通消息（附 CORS 容錯）
-     */
-    async function loadTrafficNews() {
-      const content = document.getElementById('traffic-news-content');
-      const badge = document.getElementById('traffic-status-badge');
-      try {
-        const res = await fetchWithTimeout('https://resource.data.one.gov.hk/td/en/specialtrafficnews.xml', {}, 5000);
-        const xmlText = await res.text();
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
-        const msgs = Array.from(xmlDoc.getElementsByTagName('message'));
-
-        if (msgs.length === 0) {
-          badge.textContent = '路面大致正常';
-          const nextHtml = `<div class="text-xs sm:text-sm text-emerald-300">目前未有特別交通消息報告。</div>`;
-          if (content.dataset.lastHtml !== nextHtml) {
-            content.innerHTML = nextHtml;
-            content.dataset.lastHtml = nextHtml;
-          }
-          return;
-        }
-
-        const ylKeywords = ['元朗', '屏山', '朗天', '博愛', '青山公路', '屯門公路', '大欖隧道'];
-        const relevant = msgs.filter(m => {
-          const text = m.getElementsByTagName('ChinText')[0]?.textContent || m.getElementsByTagName('EngText')[0]?.textContent || '';
-          return ylKeywords.some(k => text.includes(k));
-        });
-
-        const showList = (relevant.length > 0 ? relevant : msgs).slice(0, 5);
-        badge.textContent = relevant.length > 0 ? `${relevant.length} 則元朗相關` : `${msgs.length} 則全港消息`;
-        badge.className = 'hidden sm:inline-flex text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
-
-        const nextHtml = `
-          <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
-            ${showList.map(m => {
-              const txt = m.getElementsByTagName('ChinText')[0]?.textContent || m.getElementsByTagName('EngText')[0]?.textContent || '';
-              const refDate = m.getElementsByTagName('ReferenceDate')[0]?.textContent || '';
-              return `
-                <div class="p-2.5 rounded-xl bg-surface-800/80 border border-slate-700/60 text-xs text-slate-200 leading-relaxed">
-                  <div class="text-[10px] text-amber-400 font-mono mb-0.5">${refDate}</div>
-                  <div>${txt}</div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-        if (content.dataset.lastHtml !== nextHtml) {
-          content.innerHTML = nextHtml;
-          content.dataset.lastHtml = nextHtml;
-        }
-      } catch (err) {
-        badge.textContent = '官方直連';
-        const fallbackHtml = `
-          <div class="rounded-xl bg-slate-800/70 border border-slate-700/80 p-3.5 text-xs text-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span class="font-bold text-amber-300">ℹ️ 提示：</span>
-              由於瀏覽器跨來源（CORS）安全限制，前端無法直接抓取運輸署 XML 即時消息。你可以點擊下方主要路段或官方按鈕直接查看即時路況。
-            </div>
-            <a href="https://www.td.gov.hk/tc/special_traffic_news/index.html" target="_blank" rel="noopener noreferrer" class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs text-center transition">開啟特別交通消息 ↗</a>
-          </div>
-        `;
-        if (content.dataset.lastHtml !== fallbackHtml) {
-          content.innerHTML = fallbackHtml;
-          content.dataset.lastHtml = fallbackHtml;
         }
       }
     }
@@ -2167,7 +2164,7 @@
       try {
         await Promise.allSettled([
           loadWeather(),
-          loadTrafficNews(),
+          loadTrafficConditions(),
           loadKMB(),
           loadCitybus(),
           loadNLB(),
