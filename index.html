@@ -454,7 +454,7 @@
     const MTR_BUS_ROUTES = ['K65', 'K66', 'K68', 'K73', 'K74', 'K75P', 'K75A', 'K76'];
     const MTR_BUS_STOP_KEYWORDS = ['輕鐵屏山站', '輕鐵水邊圍站', '朗天苑', '朗邊'];
 
-    // 輕鐵站點
+    // 輕鐵站點（港鐵輕鐵實時列車服務資訊 API）
     const LRT_STATIONS = [
       { id: '530', name: '屏山站' },
       { id: '540', name: '水邊圍站' }
@@ -480,6 +480,72 @@
         return res;
       } finally {
         clearTimeout(id);
+      }
+    }
+
+    /**
+     * 3.5 輕鐵 (Light Rail) - 港鐵輕鐵實時列車服務資訊：只顯示屏山站 (530) 及水邊圍站 (540) 各月台資訊
+     */
+    async function loadLRT() {
+      const statusEl = document.getElementById('lrt-status');
+      try {
+        const grouped = {};
+        for (const st of LRT_STATIONS) {
+          const res = await fetchWithTimeout(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${st.id}`);
+          const json = await res.json();
+          const platforms = json.platform_list || [];
+
+          for (const plat of platforms) {
+            const routes = plat.route_list || [];
+            const platLabel = `月台 ${plat.platform_id}`;
+            for (const r of routes) {
+              const routeNo = String(r.route_no || '').trim();
+              if (!routeNo) continue;
+              const dest = r.dest_ch || r.dest_en || '目的地';
+              if (!grouped[st.name]) grouped[st.name] = {};
+              if (!grouped[st.name][platLabel]) grouped[st.name][platLabel] = [];
+
+              // 合併同一車站、同一月台、同路線同目的地的班次
+              let existing = grouped[st.name][platLabel].find(x => x.route === routeNo && x.dest === dest);
+              if (!existing) {
+                existing = {
+                  route: routeNo,
+                  dest,
+                  extra: `${r.train_length || 1}卡`,
+                  etas: []
+                };
+                grouped[st.name][platLabel].push(existing);
+              }
+              if (existing.etas.length < 3) {
+                const text = r.time_ch || r.time_en || '-';
+                const urgent = text.includes('即將') || text === '-';
+                existing.etas.push({ label: text, time: '', urgent });
+              }
+            }
+          }
+        }
+
+        // 依各站月台編號順序排列（月台 1 -> 月台 2 ...）
+        const orderedGrouped = {};
+        Object.keys(grouped).forEach(stationName => {
+          orderedGrouped[stationName] = {};
+          Object.keys(grouped[stationName])
+            .sort((a, b) => a.localeCompare(b, 'zh-Hant-HK', { numeric: true }))
+            .forEach(platLabel => {
+              orderedGrouped[stationName][platLabel] = grouped[stationName][platLabel];
+            });
+        });
+
+        statusEl.textContent = '已更新';
+        renderGroupedTransport(
+          'lrt-content',
+          orderedGrouped,
+          'bg-amber-500 text-slate-950',
+          '目前屏山站及水邊圍站未有輕鐵實時列車班次資料。'
+        );
+      } catch (err) {
+        statusEl.textContent = '更新失敗';
+        document.getElementById('lrt-content').innerHTML = `<div class="text-xs text-red-300">無法讀取港鐵輕鐵實時列車服務資訊 API（${err.message}）。</div>`;
       }
     }
 
@@ -1276,60 +1342,6 @@
       } catch (err) {
         statusEl.textContent = '更新失敗';
         document.getElementById('mtrbus-content').innerHTML = `<div class="text-xs text-red-300">無法讀取港鐵巴士 API（${err.message}）。</div>`;
-      }
-    }
-
-    /**
-     * 3.5 輕鐵 (Light Rail) - 屏山站 (530) 及 水邊圍站 (540)
-     */
-    async function loadLRT() {
-      const statusEl = document.getElementById('lrt-status');
-      try {
-        const grouped = {};
-        for (const st of LRT_STATIONS) {
-          const res = await fetchWithTimeout(`https://rt.data.gov.hk/v1/transport/mtr/lrt/getSchedule?station_id=${st.id}`);
-          const json = await res.json();
-          const platforms = json.platform_list || [];
-
-          for (const plat of platforms) {
-            const routes = plat.route_list || [];
-            for (const r of routes) {
-              const dest = r.dest_ch || r.dest_en || '';
-              const dir = `月台 ${plat.platform_id}｜${classifyDirection(dest)}`;
-              const key = `${st.name}`;
-              if (!grouped[dir]) grouped[dir] = {};
-              if (!grouped[dir][key]) grouped[dir][key] = [];
-
-              // 合併同一月台同路線班次
-              let existing = grouped[dir][key].find(x => x.route === r.route_no && x.dest === dest);
-              if (!existing) {
-                existing = {
-                  route: r.route_no,
-                  dest,
-                  extra: `${r.train_length || 1}卡`,
-                  etas: []
-                };
-                grouped[dir][key].push(existing);
-              }
-              if (existing.etas.length < 3) {
-                const text = r.time_ch || r.time_en || '-';
-                const urgent = text.includes('即將') || text === '-';
-                existing.etas.push({ label: text, time: '', urgent });
-              }
-            }
-          }
-        }
-
-        statusEl.textContent = '已更新';
-        renderGroupedTransport(
-          'lrt-content',
-          grouped,
-          'bg-amber-500 text-slate-950',
-          '目前屏山站及水邊圍站未有輕鐵班次資料。'
-        );
-      } catch (err) {
-        statusEl.textContent = '更新失敗';
-        document.getElementById('lrt-content').innerHTML = `<div class="text-xs text-red-300">無法讀取輕鐵 API（${err.message}）。</div>`;
       }
     }
 
