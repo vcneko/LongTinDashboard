@@ -339,7 +339,7 @@
             <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-black tracking-wider shadow">LRT</span>
             <div>
               <h2 class="text-sm sm:text-base font-extrabold text-white">輕鐵實時到站</h2>
-              <p class="text-[11px] text-slate-300">周邊車站：屏山站（530）・水邊圍站（540）</p>
+              <p class="text-[11px] text-slate-300">周邊車站：屏山站（400）・水邊圍站（560）</p>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
@@ -456,8 +456,8 @@
 
     // 輕鐵站點（港鐵輕鐵實時列車服務資訊 API）
     const LRT_STATIONS = [
-      { id: '530', name: '屏山站' },
-      { id: '540', name: '水邊圍站' }
+      { id: '400', name: '屏山站' },
+      { id: '560', name: '水邊圍站' }
     ];
 
     // 城巴可能經過朗天苑/屏山/水邊圍/朗庭園的路線
@@ -484,7 +484,7 @@
     }
 
     /**
-     * 3.5 輕鐵 (Light Rail) - 港鐵輕鐵實時列車服務資訊：只顯示屏山站 (530) 及水邊圍站 (540) 各月台資訊
+     * 3.5 輕鐵 (Light Rail) - 港鐵輕鐵實時列車服務資訊：只顯示屏山站 (400) 及水邊圍站 (560) 各月台資訊
      */
     async function loadLRT() {
       const statusEl = document.getElementById('lrt-status');
