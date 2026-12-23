@@ -14,8 +14,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Inter"', '"Noto Sans TC"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+            sans: ['"Source Han Sans TC"', '"Noto Sans TC"', '"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"Calibri"', '"Source Han Sans TC"', '"Noto Sans TC"', 'sans-serif']
           },
           colors: {
             surface: {
@@ -30,10 +30,19 @@
     };
   </script>
   <style>
+    html {
+      font-size: 17.5px;
+    }
     body {
+      font-family: "Source Han Sans TC", "Noto Sans TC", "Inter", system-ui, sans-serif;
       background-color: #070b14;
       color: #e2e8f0;
       -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono {
+      font-family: "Calibri", "Source Han Sans TC", "Noto Sans TC", sans-serif;
+      font-size: 1.06em;
+      letter-spacing: 0.01em;
     }
     /* 自訂捲軸 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -107,7 +116,9 @@
       border-color: #cbd5e1;
     }
 
-    html.light #weather-section {
+    html.light #weather-section,
+    html.light #traffic-news-section,
+    html.light #traffic-map-section {
       background: #ffffff;
       border-color: #cbd5e1;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
@@ -116,7 +127,9 @@
       background-color: #f8fafc;
       border-color: #e2e8f0;
     }
-    html.light #weather-section h2 { color: #0f172a; }
+    html.light #weather-section h2,
+    html.light #traffic-news-section h2,
+    html.light #traffic-map-section h2 { color: #0f172a; }
     html.light #weather-update-time { color: #475569; }
     html.light #weather-content .rounded-xl {
       background-color: #f8fafc;
@@ -136,21 +149,24 @@
       color: #92400e;
     }
 
-    html.light #traffic-news-section {
-      background-color: #ffffff;
-      border-color: #cbd5e1;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
     html.light #traffic-news-section > button {
       background-color: #fffbeb;
       border-color: #fde68a;
     }
-    html.light #traffic-news-section h2 { color: #0f172a; }
     html.light #traffic-news-section > button p { color: #78350f; }
     html.light #traffic-status-badge {
       background-color: #fef3c7;
       color: #92400e;
       border-color: #fcd34d;
+    }
+    html.light #traffic-map-section > button {
+      background-color: #f0f9ff;
+      border-color: #bae6fd;
+    }
+    html.light #traffic-map-section > button p { color: #0369a1; }
+    html.light #trunk-map-wrapper {
+      background-color: #f8fafc;
+      border-color: #cbd5e1;
     }
     html.light #traffic-news-body .border-slate-800 { border-color: #e2e8f0; }
     html.light #traffic-news-content .rounded-xl {
@@ -336,7 +352,6 @@
       </div>
 
       <div id="weather-content" class="p-4 sm:p-5">
-        <!-- 載入骨架屏 -->
         <div class="animate-pulse grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="h-20 bg-slate-800/80 rounded-xl"></div>
           <div class="h-20 bg-slate-800/80 rounded-xl"></div>
@@ -380,6 +395,35 @@
         </div>
 
         <!-- 周邊主要路段快捷狀態與官方連結 -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800">
+          <a href="https://www.td.gov.hk/tc/traffic_notices/index.html" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
+            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">元朗公路</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
+              <span>官方交通通告</span><span>↗</span>
+            </div>
+          </a>
+          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
+            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">青山公路屏山段</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
+              <span>香港出行易地圖</span><span>↗</span>
+            </div>
+          </a>
+          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
+            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">朗天路</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
+              <span>查看即時車流</span><span>↗</span>
+            </div>
+          </a>
+          <a href="https://www.hkemobility.gov.hk/tc/traffic-information/live/webmap" target="_blank" rel="noopener noreferrer" class="group rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/70 p-3 transition">
+            <div class="text-xs font-bold text-white group-hover:text-sky-300 transition">博愛交匯處</div>
+            <div class="text-[11px] text-slate-400 mt-0.5 flex items-center justify-between">
+              <span>查看即時鏡頭</span><span>↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 2.5 香港主要幹線簡易圖（元朗・朗天苑周邊及連接幹道） -->
     <section id="traffic-map-section" class="rounded-2xl bg-surface-900 border border-slate-700/60 shadow-xl overflow-hidden">
       <button type="button" onclick="toggleTrafficMap()" class="w-full px-4 sm:px-5 py-3 border-b border-slate-700/50 flex items-center justify-between gap-2 bg-sky-500/10 hover:bg-sky-500/15 transition text-left cursor-pointer">
@@ -391,7 +435,7 @@
           </span>
           <div>
             <h2 class="text-sm sm:text-base font-bold text-sky-200 tracking-wide">香港主要幹線簡易圖</h2>
-            <p class="text-[11px] text-sky-300/80">元朗公路・屯門公路・大欖隧道・朗天路・青山公路（屏山段）</p>
+            <p class="text-[11px] text-sky-300/80">元朗公路・屯門公路・大欖隧道・中九龍繞道・朗天路・青山公路（屏山段）</p>
           </div>
         </div>
         <div class="flex items-center gap-2">
@@ -403,7 +447,7 @@
       </button>
 
       <div id="traffic-map-body" class="p-4 sm:p-5 space-y-4">
-        <!-- 地圖模式切換按鈕 + 圖例列 -->
+        <!-- 地圖模式切換按鈕 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="inline-flex items-center p-1 rounded-xl bg-surface-800 border border-slate-700/80 gap-1 self-start" role="group" aria-label="主要幹線方向切換">
             <button type="button" id="map-mode-from" onclick="setTrunkMapMode('from_lt')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-sky-600 text-white shadow-sm">
@@ -435,10 +479,9 @@
           </span>
         </div>
 
-        <!-- 主要幹線簡易 SVG 圖（再拉高比例並新增中九龍繞道） -->
+        <!-- 主要幹線簡易 SVG 圖 -->
         <div id="trunk-map-wrapper" class="rounded-xl border border-slate-700/70 bg-surface-950/90 p-3 sm:p-4 overflow-x-auto">
-          <svg id="trunk-road-svg" viewBox="0 0 940 460" class="w-full min-w-[680px] h-auto select-none" role="img" aria-label="香港主要幹線簡易圖">
-            <!-- 背景格線與方向箭頭 -->
+          <svg id="trunk-road-svg" viewBox="0 0 980 520" class="w-full min-w-[720px] h-auto select-none" role="img" aria-label="香港主要幹線簡易圖">
             <defs>
               <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
                 <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(148,163,184,0.08)" stroke-width="1" />
@@ -447,18 +490,22 @@
                 <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="rgba(255,255,255,0.85)" />
               </marker>
             </defs>
-            <rect width="940" height="460" rx="12" fill="url(#mapGrid)" />
-
-            <!-- 幹道連線（由 JS 依狀態動態上色：green=暢通, yellow=輕微阻塞, red=嚴重阻塞, closed=灰色+紅色交叉） -->
+            <rect width="980" height="520" rx="12" fill="url(#mapGrid)" />
             <g id="trunk-road-segments" stroke-linecap="round" stroke-linejoin="round"></g>
-
-            <!-- 節點標籤 -->
-            <g id="trunk-road-nodes" font-family="'Noto Sans TC', 'Inter', sans-serif"></g>
+            <g id="trunk-road-nodes" font-family="'Source Han Sans TC', 'Noto Sans TC', 'Inter', sans-serif"></g>
           </svg>
         </div>
 
-        <!-- 路段狀態列表（快速一覽） -->
-        <div id="trunk-road-legend-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs"></div>
+        <!-- 路段狀態列表（預設隱藏，可展開查看） -->
+        <div class="pt-1">
+          <button type="button" id="trunk-legend-toggle-btn" onclick="toggleTrunkLegendList()" class="w-full sm:w-auto inline-flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700/80 text-xs font-bold text-slate-200 transition cursor-pointer">
+            <span id="trunk-legend-toggle-text">展開各幹道狀態明細（14 段）</span>
+            <svg id="trunk-legend-chevron" class="w-4 h-4 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="trunk-road-legend-list" class="hidden grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs mt-3"></div>
+        </div>
 
         <!-- 快捷官方路況地圖連結 -->
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-[11px] text-slate-400">
@@ -648,12 +695,10 @@
   <!-- 請我飲杯咖啡 Popup Modal -->
   <div id="coffeeModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="coffeeModalTitle" onclick="handleCoffeeBackdropClick(event)">
     <div class="relative w-full max-w-2xl rounded-2xl bg-surface-900 border border-slate-700/80 shadow-2xl shadow-black/60 p-5 sm:p-7 text-center max-h-[92vh] overflow-y-auto">
-      <!-- 右上角關閉按鈕 -->
       <button type="button" onclick="closeCoffeeModal()" aria-label="關閉" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-surface-800 hover:bg-surface-700 text-slate-300 hover:text-white flex items-center justify-center transition cursor-pointer">
         ✕
       </button>
 
-      <!-- 標題與副標題 -->
       <div class="pt-1 pb-5 space-y-2">
         <h2 id="coffeeModalTitle" class="text-xl sm:text-2xl font-black text-amber-300 tracking-wide">多謝街坊支持☕</h2>
         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-left">
@@ -661,9 +706,7 @@
         </p>
       </div>
 
-      <!-- 左右並排收款碼 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-        <!-- 左邊：PayMe -->
         <div class="rounded-2xl bg-surface-800/80 border border-rose-500/30 p-3.5 flex flex-col items-center gap-3">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 text-xs sm:text-sm font-extrabold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-rose-500"></span>
@@ -678,7 +721,6 @@
           </div>
         </div>
 
-        <!-- 右邊：AliPayHK -->
         <div class="rounded-2xl bg-surface-800/80 border border-sky-500/30 p-3.5 flex flex-col items-center gap-3">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs sm:text-sm font-extrabold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-sky-500"></span>
@@ -694,7 +736,6 @@
         </div>
       </div>
 
-      <!-- 底部關閉按鈕 -->
       <div class="pt-5">
         <button type="button" onclick="closeCoffeeModal()" class="px-6 py-2 rounded-xl bg-surface-800 hover:bg-surface-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
           關閉
@@ -714,6 +755,54 @@
     let currentFilter = 'all';
     const selectedBusStop = {};
     const collapsedDirections = new Set();
+
+    // 城巴、新大嶼山巴士、輕鐵與港鐵巴士常數
+    const CTB_ROUTES = ['969', '967', 'B3X', 'E36', 'N969', '969A', '969B', '969C', '969N'];
+    const CTB_STOP_KEYWORDS = ['屏山', '水邊圍', '朗庭園', '朗天苑', '元朗公園'];
+
+    const NLB_ROUTES = ['B2', 'B2P', 'B2X'];
+    const NLB_STOP_KEYWORDS = ['屏山', '水邊圍', '朗庭園', '朗天苑', '元朗公園'];
+
+    const LRT_STATIONS = [
+      { id: '400', name: '屏山站' },
+      { id: '560', name: '水邊圍站' }
+    ];
+
+    const MTR_BUS_API_URL = 'https://rt.data.gov.hk/v1/transport/mtr/bus/getSchedule';
+    const MTR_BUS_ROUTES = ['K65', 'K66', 'K68', 'K73', 'K74', 'K75P', 'K75A', 'K76'];
+    const MTR_BUS_STOP_KEYWORDS = ['輕鐵屏山站', '輕鐵水邊圍站', '朗天苑', '朗邊'];
+    const MTR_BUS_LINEREF_DEST = {
+      'LFS': '流浮山',
+      'YLS': '港鐵元朗站',
+      'YL': '元朗',
+      'TSWS': '天水圍站',
+      'TH': '天恆',
+      'YLW': '元朗西',
+      'CIR': '循環線'
+    };
+    const MTR_BUS_STOP_DICT = {
+      'K65-U080': { name: '朗邊', dest: '流浮山' },
+      'K65-U140': { name: '輕鐵屏山站', dest: '流浮山' },
+      'K65-U150': { name: '輕鐵水邊圍站', dest: '流浮山' },
+      'K65-D140': { name: '輕鐵屏山站', dest: '港鐵元朗站' },
+      'K65-D150': { name: '輕鐵水邊圍站', dest: '港鐵元朗站' },
+      'K65-U060': { name: '輕鐵水邊圍站', dest: '流浮山' }
+    };
+
+    /**
+     * 工具函式：帶逾時控制的 fetch
+     */
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const id = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res;
+      } finally {
+        clearTimeout(id);
+      }
+    }
 
     /**
      * 日間模式（白底黑字）/ 夜間模式（原有配色）切換
@@ -737,18 +826,14 @@
         }
       }
 
+      if (typeof TRUNK_SEGMENTS !== 'undefined' && typeof renderTrunkRoadMap === 'function') {
+        renderTrunkRoadMap();
+      }
+
       try {
         localStorage.setItem('long_tin_theme', isLight ? 'light' : 'dark');
       } catch (e) {}
     }
-
-    (function initTheme() {
-      let saved = 'dark';
-      try {
-        saved = localStorage.getItem('long_tin_theme') || 'dark';
-      } catch (e) {}
-      setTheme(saved === 'light' ? 'light' : 'dark');
-    })();
 
     function cssEscape(str) {
       if (window.CSS && typeof window.CSS.escape === 'function') {
@@ -777,7 +862,7 @@
       '朗天苑公共交匯處'
     ];
 
-    // 九巴指定站點必顯路線（有實時班次時顯示倒數，非服務時段或未有班次時仍保留卡片）
+    // 九巴指定站點必顯路線
     const KMB_PINNED_ROUTES = {
       '朗庭園': [
         { route: '268P', destKeyword: '觀塘', defaultDest: '觀塘碼頭', defaultExtra: '' }
@@ -801,7 +886,6 @@
       ]
     };
 
-    // 明確排除的站點關鍵字（全類別通用 + 九巴專屬排除）
     const EXCLUDED_STOP_KEYWORDS = ['水邊圍邨康水樓', '屏山屏興里'];
     const KMB_EXCLUDED_STOP_KEYWORDS = ['元朗公園總站'];
     function isExcludedStop(name = '') {
@@ -809,8 +893,7 @@
     }
     function isExcludedKmbStop(name = '') {
       const s = String(name);
-      if (isExcludedStop(s) || KMB_EXCLUDED_STOP_KEYWORDS.some(ex => s.includes(ex))) return true;
-      return false;
+      return isExcludedStop(s) || KMB_EXCLUDED_STOP_KEYWORDS.some(ex => s.includes(ex));
     }
     function isAllowedShuiPinWaiRoute(code, route, dest) {
       if (String(code).toUpperCase() === 'YL358') return true;
@@ -830,7 +913,8 @@
       }
       return false;
     }
-    // 香港主要幹線簡易圖定義（支援「由朗天苑出發到各地」及「由各地出發到朗天苑」切換，含中九龍繞道）
+
+    // 香港主要幹線簡易圖定義
     let trunkMapMode = 'from_lt';
 
     const TRUNK_STATUS_META = {
@@ -841,35 +925,37 @@
     };
 
     const TRUNK_SEGMENTS = [
-      { id: 'yl_hwy_tsw', nameFrom: '元朗公路（往天水圍／藍地）', nameTo: '元朗公路（由天水圍／藍地）', baseMinsFrom: 10, baseMinsTo: 10, x1: 245, y1: 120, x2: 80, y2: 120, status: 'smooth', lx: 162, ly: 94 },
-      { id: 'ping_shan', nameFrom: '青山公路－屏山段（往元朗）', nameTo: '青山公路－屏山段（由元朗）', baseMinsFrom: 6, baseMinsTo: 6, x1: 245, y1: 120, x2: 400, y2: 120, status: 'smooth', lx: 322, ly: 94 },
-      { id: 'long_tin', nameFrom: '朗天路（往元朗市中心）', nameTo: '朗天路（返朗天苑）', baseMinsFrom: 5, baseMinsTo: 5, x1: 245, y1: 120, x2: 320, y2: 245, status: 'smooth', lx: 215, ly: 185 },
-      { id: 'castle_peak_yl', nameFrom: '青山公路－元朗段（往博愛）', nameTo: '青山公路－元朗段（由博愛）', baseMinsFrom: 8, baseMinsTo: 8, x1: 320, y1: 245, x2: 480, y2: 245, status: 'smooth', lx: 400, ly: 274 },
-      { id: 'pok_oi', nameFrom: '博愛交匯處／新田公路', nameTo: '新田公路／博愛交匯處', baseMinsFrom: 10, baseMinsTo: 10, x1: 400, y1: 120, x2: 600, y2: 120, status: 'smooth', lx: 500, ly: 94 },
-      { id: 'san_tin_north', nameFrom: '新田公路（往上水／粉嶺）', nameTo: '新田公路（由上水／粉嶺）', baseMinsFrom: 14, baseMinsTo: 14, x1: 600, y1: 120, x2: 805, y2: 65, status: 'smooth', lx: 706, ly: 66 },
-      { id: 'tai_lam', nameFrom: '大欖隧道（往九龍／荃灣）', nameTo: '大欖隧道（由九龍／荃灣）', baseMinsFrom: 18, baseMinsTo: 19, x1: 480, y1: 245, x2: 600, y2: 345, status: 'smooth', lx: 486, ly: 318 },
-      { id: 'tm_road', nameFrom: '屯門公路（往屯門／九龍）', nameTo: '屯門公路（由屯門／九龍）', baseMinsFrom: 22, baseMinsTo: 23, x1: 80, y1: 120, x2: 175, y2: 355, status: 'smooth', lx: 76, ly: 245 },
-      { id: 'tsing_yi_kl', nameFrom: '荃灣／青葵公路（往西九龍）', nameTo: '青葵公路／荃灣（由西九龍）', baseMinsFrom: 15, baseMinsTo: 16, x1: 175, y1: 355, x2: 600, y2: 345, status: 'smooth', lx: 388, ly: 380 },
-      { id: 'lung_cheung', nameFrom: '呈祥道／龍翔道（往東九龍）', nameTo: '龍翔道／呈祥道（由東九龍）', baseMinsFrom: 12, baseMinsTo: 13, x1: 600, y1: 345, x2: 775, y2: 195, status: 'smooth', lx: 645, ly: 238 },
-      { id: 'ck_bypass', nameFrom: '中九龍繞道（往啟德／東九龍）', nameTo: '中九龍繞道（由東九龍返西九）', baseMinsFrom: 7, baseMinsTo: 7, x1: 600, y1: 345, x2: 800, y2: 295, status: 'smooth', lx: 722, ly: 300 },
-      { id: 'kwun_tong_rd', nameFrom: '觀塘道（往觀塘／將軍澳）', nameTo: '觀塘道（由觀塘／將軍澳）', baseMinsFrom: 10, baseMinsTo: 10, x1: 775, y1: 195, x2: 880, y2: 270, status: 'smooth', lx: 846, ly: 210 },
-      { id: 'west_harbour', nameFrom: '西區／紅隧（往港島）', nameTo: '西區／紅隧（由港島）', baseMinsFrom: 12, baseMinsTo: 13, x1: 600, y1: 345, x2: 805, y2: 410, status: 'smooth', lx: 706, ly: 410 }
+      { id: 'yl_hwy_tsw', nameFrom: '元朗公路（往天水圍／藍地）', nameTo: '元朗公路（由天水圍／藍地）', baseMinsFrom: 10, baseMinsTo: 10, x1: 265, y1: 120, x2: 85, y2: 120, status: 'smooth', lx: 175, ly: 82 },
+      { id: 'ping_shan', nameFrom: '青山公路－屏山段（往元朗）', nameTo: '青山公路－屏山段（由元朗）', baseMinsFrom: 6, baseMinsTo: 6, x1: 265, y1: 120, x2: 440, y2: 120, status: 'smooth', lx: 352, ly: 82 },
+      { id: 'long_tin', nameFrom: '朗天路（往元朗市中心）', nameTo: '朗天路（返朗天苑）', baseMinsFrom: 5, baseMinsTo: 5, x1: 265, y1: 120, x2: 340, y2: 265, status: 'smooth', lx: 222, ly: 204 },
+      { id: 'castle_peak_yl', nameFrom: '青山公路－元朗段（往博愛）', nameTo: '青山公路－元朗段（由博愛）', baseMinsFrom: 8, baseMinsTo: 8, x1: 340, y1: 265, x2: 500, y2: 265, status: 'smooth', lx: 420, ly: 300 },
+      { id: 'pok_oi', nameFrom: '博愛交匯處／新田公路', nameTo: '新田公路／博愛交匯處', baseMinsFrom: 10, baseMinsTo: 10, x1: 440, y1: 120, x2: 635, y2: 120, status: 'smooth', lx: 538, ly: 82 },
+      { id: 'san_tin_north', nameFrom: '新田公路（往上水／粉嶺）', nameTo: '新田公路（由上水／粉嶺）', baseMinsFrom: 14, baseMinsTo: 14, x1: 635, y1: 120, x2: 850, y2: 65, status: 'smooth', lx: 745, ly: 58 },
+      { id: 'tai_lam', nameFrom: '3號幹線・大欖隧道（往荃灣）', nameTo: '3號幹線・大欖隧道（返博愛）', baseMinsFrom: 14, baseMinsTo: 15, x1: 500, y1: 265, x2: 430, y2: 385, status: 'smooth', lx: 382, ly: 342 },
+      { id: 'tm_road', nameFrom: '屯門公路（往屯門）', nameTo: '屯門公路（由屯門）', baseMinsFrom: 16, baseMinsTo: 16, x1: 85, y1: 120, x2: 180, y2: 395, status: 'smooth', lx: 84, ly: 266 },
+      { id: 'tw_road', nameFrom: '5號幹線・荃灣路（往荃灣）', nameTo: '5號幹線・荃灣路（返屯門）', baseMinsFrom: 11, baseMinsTo: 11, x1: 180, y1: 395, x2: 430, y2: 385, status: 'smooth', lx: 300, ly: 422 },
+      { id: 'tsing_kwai', nameFrom: '3號幹線・青葵公路（往西九龍）', nameTo: '3號幹線・青葵公路（返荃灣）', baseMinsFrom: 9, baseMinsTo: 10, x1: 430, y1: 385, x2: 645, y2: 385, status: 'smooth', lx: 538, ly: 422 },
+      { id: 'lung_cheung', nameFrom: '5號幹線・呈祥道／龍翔道', nameTo: '5號幹線・龍翔道／呈祥道', baseMinsFrom: 12, baseMinsTo: 13, x1: 430, y1: 385, x2: 790, y2: 205, status: 'smooth', lx: 640, ly: 256 },
+      { id: 'ck_bypass', nameFrom: '中九龍繞道（往啟德／東九龍）', nameTo: '中九龍繞道（由東九龍返西九）', baseMinsFrom: 7, baseMinsTo: 7, x1: 645, y1: 385, x2: 830, y2: 340, status: 'smooth', lx: 752, ly: 390 },
+      { id: 'kwun_tong_rd', nameFrom: '觀塘道（往觀塘／將軍澳）', nameTo: '觀塘道（由觀塘／將軍澳）', baseMinsFrom: 10, baseMinsTo: 10, x1: 790, y1: 205, x2: 910, y2: 270, status: 'smooth', lx: 868, ly: 196 },
+      { id: 'west_harbour', nameFrom: '3號幹線・西隧／紅隧（往港島）', nameTo: '3號幹線・西隧／紅隧（由港島）', baseMinsFrom: 12, baseMinsTo: 13, x1: 645, y1: 385, x2: 835, y2: 465, status: 'smooth', lx: 722, ly: 464 }
     ];
 
     const TRUNK_NODES = [
-      { name: '天水圍／藍地', x: 80, y: 120, dy: -20 },
-      { name: '屏山／朗天苑', x: 245, y: 120, dy: 26, isHome: true },
-      { name: '朗天路', x: 320, y: 245, dy: -18 },
-      { name: '元朗市中心', x: 400, y: 120, dy: 26 },
-      { name: '博愛交匯處', x: 480, y: 245, dy: -18 },
-      { name: '新田／凹頭', x: 600, y: 120, dy: 26 },
-      { name: '上水／粉嶺', x: 805, y: 65, dy: -16 },
-      { name: '屯門', x: 175, y: 355, dy: 24 },
-      { name: '荃灣／西九龍', x: 600, y: 345, dy: 24 },
-      { name: '東九龍（黃大仙／彩虹）', x: 775, y: 195, dy: -18 },
-      { name: '啟德／九龍灣', x: 800, y: 295, dy: 22 },
-      { name: '觀塘／將軍澳', x: 880, y: 270, dy: 24 },
-      { name: '港島', x: 805, y: 410, dy: 24 }
+      { name: '天水圍／藍地', x: 85, y: 120, dy: -20 },
+      { name: '屏山／朗天苑', x: 265, y: 120, dy: 28, isHome: true },
+      { name: '朗天路', x: 340, y: 265, dy: -18 },
+      { name: '元朗市中心', x: 440, y: 120, dy: 28 },
+      { name: '博愛交匯處', x: 500, y: 265, dy: -18 },
+      { name: '新田／凹頭', x: 635, y: 120, dy: 28 },
+      { name: '上水／粉嶺', x: 850, y: 65, dy: -16 },
+      { name: '屯門', x: 180, y: 395, dy: 26 },
+      { name: '荃灣', x: 430, y: 385, dy: 28 },
+      { name: '西九龍', x: 645, y: 385, dy: 28 },
+      { name: '東九龍（黃大仙／彩虹）', x: 790, y: 205, dy: -18 },
+      { name: '啟德／九龍灣', x: 830, y: 340, dy: 24 },
+      { name: '觀塘／將軍澳', x: 910, y: 270, dy: 26 },
+      { name: '港島', x: 835, y: 465, dy: 26 }
     ];
 
     function setTrunkMapMode(mode) {
@@ -914,6 +1000,7 @@
       const isLight = document.documentElement.classList.contains('light');
       const labelColor = isLight ? '#0f172a' : '#e2e8f0';
       const timeColor = isLight ? '#0369a1' : '#38bdf8';
+      const haloColor = isLight ? '#f8fafc' : '#070b14';
       const nodeFill = isLight ? '#ffffff' : '#0f172a';
       const nodeStroke = isLight ? '#334155' : '#94a3b8';
 
@@ -937,8 +1024,8 @@
           <g>
             <line x1="${sx1}" y1="${sy1}" x2="${sx2}" y2="${sy2}" stroke="${meta.color}" stroke-width="8" opacity="0.92" ${seg.status === 'closed' ? '' : 'marker-mid="url(#dirArrow)"'} />
             ${closedCross}
-            <text x="${seg.lx}" y="${seg.ly}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelColor}">${segLabel}</text>
-            <text x="${seg.lx}" y="${seg.ly + 14}" text-anchor="middle" font-size="10" font-weight="700" fill="${seg.status === 'smooth' ? timeColor : meta.color}">${timeText}</text>
+            <text x="${seg.lx}" y="${seg.ly}" text-anchor="middle" font-size="11" font-weight="700" fill="${labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${segLabel}</text>
+            <text x="${seg.lx}" y="${seg.ly + 15}" text-anchor="middle" font-size="11" font-weight="700" font-family="'Calibri', 'Source Han Sans TC', sans-serif" fill="${seg.status === 'smooth' ? timeColor : meta.color}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${timeText}</text>
           </g>
         `;
       }).join('');
@@ -946,7 +1033,7 @@
       nodeGroup.innerHTML = TRUNK_NODES.map(n => `
         <g>
           <circle cx="${n.x}" cy="${n.y}" r="${n.isHome ? 8 : 6}" fill="${n.isHome ? '#0ea5e9' : nodeFill}" stroke="${n.isHome ? '#ffffff' : nodeStroke}" stroke-width="2.5" />
-          <text x="${n.x}" y="${n.y + n.dy}" text-anchor="middle" font-size="${n.isHome ? 12 : 11}" font-weight="800" fill="${n.isHome ? '#38bdf8' : labelColor}">${n.name}</text>
+          <text x="${n.x}" y="${n.y + n.dy}" text-anchor="middle" font-size="${n.isHome ? 12 : 11}" font-weight="800" fill="${n.isHome ? '#38bdf8' : labelColor}" stroke="${haloColor}" stroke-width="4" paint-order="stroke">${n.name}</text>
         </g>
       `).join('');
 
@@ -1015,7 +1102,6 @@
         .replace(/>/g, '&gt;');
     }
 
-    // 將站名尾部的月台／站位代碼（如 "屏山 (YL182)"）拆分為乾淨站名與代碼，合併為同一個站名按鈕
     function parseStopNameAndCode(rawName = '') {
       const str = String(rawName).trim();
       const match = str.match(/^(.*?)\s*[\(（]([A-Z]{1,4}\d{1,4})[\)）]\s*$/i);
@@ -1025,9 +1111,6 @@
       return { cleanName: str, code: '' };
     }
 
-    /**
-     * 介面互動控制（收合區塊、彈窗、分類頁籤、站名按鈕、搜尋）
-     */
     function toggleTrafficNews() {
       const body = document.getElementById('traffic-news-body');
       const chevron = document.getElementById('traffic-chevron');
@@ -1042,26 +1125,17 @@
       if (chevron) chevron.classList.toggle('rotate-180');
     }
 
-    function toggleOperatorSection(op) {
-      const content = document.getElementById(`${op}-content`);
-      const chevron = document.getElementById(`${op}-chevron`);
-      if (!content) return;
-      content.classList.toggle('hidden');
-      if (chevron) chevron.classList.toggle('rotate-180');
-    }
-
-    function toggleDirectionSection(dirFullKey) {
-      const body = document.querySelector(`[data-dir-body="${cssEscape(dirFullKey)}"]`);
-      const chevron = document.querySelector(`[data-dir-chevron="${cssEscape(dirFullKey)}"]`);
-      const shouldCollapse = body ? !body.classList.contains('hidden') : !collapsedDirections.has(dirFullKey);
-      if (shouldCollapse) {
-        collapsedDirections.add(dirFullKey);
-        if (body) body.classList.add('hidden');
-        if (chevron) chevron.classList.add('rotate-180');
-      } else {
-        collapsedDirections.delete(dirFullKey);
-        if (body) body.classList.remove('hidden');
-        if (chevron) chevron.classList.remove('rotate-180');
+    function toggleTrunkLegendList() {
+      const list = document.getElementById('trunk-road-legend-list');
+      const chevron = document.getElementById('trunk-legend-chevron');
+      const textEl = document.getElementById('trunk-legend-toggle-text');
+      if (!list) return;
+      const isHidden = list.classList.toggle('hidden');
+      if (chevron) chevron.classList.toggle('rotate-180', !isHidden);
+      if (textEl) {
+        textEl.textContent = isHidden
+          ? `展開各幹道狀態明細（${TRUNK_SEGMENTS.length} 段）`
+          : `隱藏各幹道狀態明細`;
       }
     }
 
@@ -1142,7 +1216,6 @@
         card.classList.toggle('hidden', !text.includes(q));
       });
 
-      // 搜尋時跨站顯示有符合結果的站點；無搜尋時只顯示目前按鈕選取的站點
       document.querySelectorAll('[data-bus-stops-container="true"]').forEach(container => {
         const activeStop = selectedBusStop[container.id] || '__ALL__';
         container.querySelectorAll('.stop-panel').forEach(panel => {
@@ -1330,7 +1403,7 @@
     }
 
     /**
-     * 巴士專用原地更新渲染器：取消方向分類，改用頂部「站名按鈕」直接選取站點
+     * 共用卡片與原地更新工具
      */
     function buildEtaPillsHtml(etas) {
       return etas.slice(0, 3).map((e, idx) => `
@@ -1478,7 +1551,95 @@
       if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo({ top: scrollY, behavior: 'instant' });
     }
 
-    // 依關鍵字清單排序站名按鈕順序
+    /**
+     * 輕鐵專用分組渲染器（車站 -> 月台 -> 路線卡片）
+     */
+    function renderGroupedTransport(containerId, groupedData, badgeClass, emptyMsg) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const directions = Object.keys(groupedData);
+      if (directions.length === 0) {
+        if (container.querySelector('.eta-card')) return;
+        if (container.dataset.emptyMsg !== emptyMsg) {
+          container.innerHTML = `<div class="rounded-xl bg-surface-800/60 border border-slate-700/50 p-4 text-xs sm:text-sm text-slate-400">${emptyMsg}</div>`;
+          container.dataset.emptyMsg = emptyMsg;
+        }
+        return;
+      }
+      container.dataset.emptyMsg = '';
+
+      const incomingKeys = [];
+      directions.forEach(dir => {
+        Object.keys(groupedData[dir]).forEach(stopName => {
+          groupedData[dir][stopName].forEach(item => {
+            incomingKeys.push(`${containerId}|${dir}|${stopName}|${item.route}|${item.dest}`);
+          });
+        });
+      });
+
+      const existingCards = Array.from(container.querySelectorAll('.eta-card'));
+      const existingKeySet = new Set(existingCards.map(el => el.dataset.cardKey));
+      const needsRebuild = existingCards.length !== incomingKeys.length || incomingKeys.some(k => !existingKeySet.has(k));
+
+      if (!needsRebuild) {
+        directions.forEach(dir => {
+          Object.keys(groupedData[dir]).forEach(stopName => {
+            groupedData[dir][stopName].forEach(item => {
+              updateEtaCardInPlace(container, `${containerId}|${dir}|${stopName}|${item.route}|${item.dest}`, item.etas);
+            });
+          });
+        });
+        return;
+      }
+
+      const scrollY = window.scrollY;
+      const html = directions.map(dir => {
+        const stopsObj = groupedData[dir];
+        const stopNames = Object.keys(stopsObj);
+        const dirFullKey = `${containerId}|${safeKey(dir)}`;
+        const isCollapsed = collapsedDirections.has(dirFullKey);
+        return `
+          <div class="space-y-3" data-dir-key="${safeKey(dir)}">
+            <button type="button" onclick="toggleDirectionSection('${dirFullKey}')" class="w-full flex items-center justify-between gap-2 pb-1.5 border-b border-slate-700/60 text-left hover:opacity-90 transition cursor-pointer">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-amber-500"></span>
+                <h3 class="text-xs sm:text-sm font-bold text-amber-300 tracking-wide">${dir}</h3>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">${stopNames.length} 月台</span>
+              </div>
+              <svg data-dir-chevron="${dirFullKey}" class="w-4 h-4 text-slate-400 transition-transform duration-200 ${isCollapsed ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            <div data-dir-body="${dirFullKey}" class="space-y-4 pl-0 sm:pl-2 ${isCollapsed ? 'hidden' : ''}">
+              ${stopNames.map(stopName => {
+                const routes = stopsObj[stopName];
+                return `
+                  <div class="rounded-xl bg-surface-950/60 border border-slate-800/90 p-3 sm:p-4 space-y-2.5" data-stop-key="${safeKey(dir + stopName)}">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-100">
+                      <span>${stopName}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      ${routes.map(item => buildEtaCardHtml(
+                        `${containerId}|${dir}|${stopName}|${item.route}|${item.dest}`,
+                        `${item.route} ${dir} ${stopName} ${item.dest}`,
+                        badgeClass,
+                        item
+                      )).join('')}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      applySearchFilter();
+      if (Math.abs(window.scrollY - scrollY) > 1) window.scrollTo({ top: scrollY, behavior: 'instant' });
+    }
+
     function sortStopsByKeywords(stopsMap, keywords) {
       const getOrder = (stopName) => {
         const exactIdx = keywords.findIndex(k => stopName === k);
@@ -1503,7 +1664,7 @@
     }
 
     /**
-     * 3.1 九巴 (KMB) - 以站名按鈕直接選取（排除指定站點及路線，並確保指定站點路線常駐顯示）
+     * 3.1 九巴 (KMB)
      */
     async function loadKMB() {
       const statusEl = document.getElementById('kmb-status');
@@ -1595,7 +1756,6 @@
           });
         });
 
-        // 確保指定站點的必顯路線（如水邊圍邨 YL358 的 269D/268B/64X 及御豪山莊的 268C/968）即使在非繁忙時段亦會顯示
         Object.entries(KMB_PINNED_ROUTES).forEach(([stopName, pins]) => {
           if (!stopsMap[stopName]) stopsMap[stopName] = [];
           pins.forEach(pin => {
@@ -1628,7 +1788,7 @@
     }
 
     /**
-     * 3.2 城巴 (Citybus) - 以站名按鈕直接選取
+     * 3.2 城巴 (Citybus)
      */
     async function loadCitybus() {
       const statusEl = document.getElementById('ctb-status');
@@ -1711,7 +1871,7 @@
     }
 
     /**
-     * 3.3 新大嶼山巴士 (NLB) - 以站名按鈕直接選取
+     * 3.3 新大嶼山巴士 (NLB)
      */
     async function loadNLB() {
       const statusEl = document.getElementById('nlb-status');
@@ -1769,7 +1929,7 @@
     }
 
     /**
-     * 3.4 港鐵巴士 (MTR Bus) - 以 POST（JSON 格式）請求 getSchedule API 並以站名按鈕直接選取
+     * 3.4 港鐵巴士 (MTR Bus) - 以 POST（JSON 格式）請求 getSchedule API
      */
     async function postMTRBusSchedule(routeName) {
       const payload = {
@@ -1788,7 +1948,6 @@
       return await res.json();
     }
 
-    // 解析港鐵巴士 busStopId 與 lineRef，精準對應站點中文名及目的地
     function resolveMTRBusStopInfo(routeName, st, allStops) {
       const stopId = String(st.busStopId || '').trim().toUpperCase();
       const firstBus = Array.isArray(st.bus) && st.bus.length > 0 ? st.bus[0] : null;
@@ -1796,13 +1955,11 @@
       const suffix = lineRef.includes('_') ? lineRef.split('_').pop() : '';
       const destFromLineRef = MTR_BUS_LINEREF_DEST[suffix] || '';
 
-      // 針對 K65 路線結合 lineRef 方向精準判斷，避免 U/D 編號方向混淆
       const k65Match = stopId.match(/^K65-([UD])(\d{3})$/);
       if (k65Match) {
         const dirCode = k65Match[1];
         const seqNum = k65Match[2];
 
-        // 找出同方向（U 或 D）任何班次的 lineRef
         let dirSuffix = suffix;
         if (!dirSuffix) {
           for (const other of allStops) {
@@ -1932,7 +2089,7 @@
     }
 
     /**
-     * 3.5 輕鐵 (Light Rail) - 屏山站 (400) 及 水邊圍站 (560) 各月台實時列車資訊
+     * 3.5 輕鐵 (Light Rail)
      */
     async function loadLRT() {
       const statusEl = document.getElementById('lrt-status');
@@ -1996,7 +2153,7 @@
     }
 
     /**
-     * 統一刷新所有模組與重設倒數（靜默背景更新，防止重複發送與畫面跳動）
+     * 統一刷新所有模組與重設倒數
      */
     async function refreshAllData() {
       if (isRefreshing) return;
@@ -2048,7 +2205,11 @@
     }
 
     window.addEventListener('load', () => {
-      renderTrunkRoadMap();
+      let savedTheme = 'dark';
+      try {
+        savedTheme = localStorage.getItem('long_tin_theme') || 'dark';
+      } catch (e) {}
+      setTheme(savedTheme === 'light' ? 'light' : 'dark');
       refreshAllData();
       startAutoRefresh();
     });
